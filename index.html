@@ -1,1559 +1,293 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fasteriors — Free Peer Guidance & Resources for FAST-NUCES</title>
-  <!-- Load Tailwind CSS via CDN -->
+  <title>Fasteriors — Entry Preparation</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              800: '#3730a3',
-              900: '#312e81',
-            },
-            accent: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* Custom subtle range slider styling for accessible cross-browser polish */
-    input[type="range"].fasteriors-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      background: transparent;
-      cursor: pointer;
-    }
-    input[type="range"].fasteriors-slider::-webkit-slider-runnable-track {
-      height: 8px;
-      border-radius: 9999px;
-      background: #e2e8f0;
-    }
-    input[type="range"].fasteriors-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 20px;
-      height: 20px;
-      border-radius: 9999px;
-      background: #4f46e5;
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
-      margin-top: -6px;
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-    input[type="range"].fasteriors-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.1);
-      background: #4338ca;
-    }
-    input[type="range"].fasteriors-slider::-moz-range-track {
-      height: 8px;
-      border-radius: 9999px;
-      background: #e2e8f0;
-    }
-    input[type="range"].fasteriors-slider::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
-      border-radius: 9999px;
-      background: #4f46e5;
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
-      transition: transform 0.15s ease, background-color 0.15s ease;
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased flex flex-col">
 
-  <!-- Toast / Status Notification Banner (replaces alert()) -->
-  <div id="toast-banner" role="status" aria-live="polite"
-    class="fixed bottom-5 right-5 z-50 hidden max-w-sm w-full sm:w-auto bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-xl border border-slate-700/80 flex items-start gap-3 transition-all duration-300">
-    <span id="toast-icon" class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold">✓</span>
-    <div class="text-sm leading-snug pr-2" id="toast-message">Action completed.</div>
-    <button type="button" onclick="hideToast()" aria-label="Dismiss notification"
-      class="ml-auto text-slate-400 hover:text-white text-sm font-semibold px-1">✕</button>
-  </div>
-
-  <!-- =========================================================
-       1. TOP NAVIGATION BAR
-  ========================================================== -->
-  <header id="home" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/90">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
-        <!-- Brand Mark & Name -->
-        <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
-          <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-emerald-600 flex items-center justify-center text-white font-extrabold shadow-sm group-hover:shadow transition-shadow">
-            <!-- Inline SVG Geometric Crest -->
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3L3 8l9 5 9-5-9-5z" />
-              <path d="M3 13l9 5 9-5" />
-              <path d="M3 18l9 4 9-4" />
-            </svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="text-lg font-extrabold tracking-tight text-slate-900">Fasteriors</span>
-              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
-                Non-Profit
-              </span>
-            </div>
-            <p class="text-[11px] text-slate-500 leading-none hidden md:block">FAST-NUCES Peer Network</p>
-          </div>
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
-          <a href="#home" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-indigo-700 hover:bg-indigo-50/70 transition-colors">Home</a>
-          <a href="#admissions-hub" onclick="setActiveMode('aspiring')" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-indigo-700 hover:bg-indigo-50/70 transition-colors">Admissions &amp; Prep</a>
-          <a href="#academic-hub" onclick="setActiveMode('current')" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-indigo-700 hover:bg-indigo-50/70 transition-colors">Academic Hub</a>
-          <a href="#mentorship-hub" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-indigo-700 hover:bg-indigo-50/70 transition-colors">Mentorship</a>
-          <a href="#community-board" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-indigo-700 hover:bg-indigo-50/70 transition-colors">Community</a>
-        </nav>
-
-        <!-- Quick Mode Switcher ('Current FASTians' vs 'Aspiring FASTians') -->
-        <div class="flex items-center gap-2">
-          <div role="group" aria-label="Portal Persona Mode Switcher"
-            class="inline-flex items-center p-1 rounded-xl bg-slate-100 border border-slate-200">
-            <button id="mode-btn-aspiring" type="button" onclick="setActiveMode('aspiring')"
-              class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150">
-              Aspiring FASTians
-            </button>
-            <button id="mode-btn-current" type="button" onclick="setActiveMode('current')"
-              class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150">
-              Current FASTians
-            </button>
-          </div>
-
-          <!-- Mobile Drawer Toggle -->
-          <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-nav-drawer"
-            class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 focus:outline-none">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-        </div>
+  <!-- Clean Top Header -->
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Non-Profit Student Portal</span>
+        <h1 class="text-2xl font-bold tracking-tight text-slate-900">Fasteriors</h1>
       </div>
-
-      <!-- Mobile Navigation Drawer -->
-      <div id="mobile-nav-drawer" class="hidden lg:hidden pb-4 pt-1 border-t border-slate-100">
-        <div class="flex flex-col gap-1">
-          <a href="#home" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">Home</a>
-          <a href="#admissions-hub" onclick="setActiveMode('aspiring'); closeMobileMenu();" class="px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">Admissions &amp; Prep</a>
-          <a href="#academic-hub" onclick="setActiveMode('current'); closeMobileMenu();" class="px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">Academic Hub</a>
-          <a href="#mentorship-hub" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">Mentorship</a>
-          <a href="#community-board" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">Community</a>
-        </div>
-      </div>
+      <p class="text-sm text-slate-500">FAST-NUCES Students &amp; Aspiring FASTians</p>
     </div>
   </header>
 
-  <main>
-    <!-- =========================================================
-         2. HERO SECTION
-    ========================================================== -->
-    <section class="relative overflow-hidden bg-gradient-to-b from-indigo-50/70 via-white to-slate-50 border-b border-slate-200/70">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <!-- Left Copy -->
-          <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-indigo-100 shadow-xs text-xs sm:text-sm font-medium text-indigo-800">
-              <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-              <span>Student-Led Non-Profit • Islamabad, Lahore, Karachi, CFD &amp; Peshawar</span>
-            </div>
+  <!-- Main Content Focused on Entry Preparation -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10">
+    <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+      <div class="space-y-2">
+        <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700">
+          Entry Preparation
+        </span>
+        <h2 class="text-xl sm:text-2xl font-semibold text-slate-900">
+          FAST-NUCES Entry Preparation Hub
+        </h2>
+        <p class="text-slate-600 leading-relaxed">
+          Welcome to Fasteriors—a simple, free non-profit space for aspiring FASTians and current FAST-NUCES students. Select a topic below to view study sections right here on the page as you add your preparation material.
+        </p>
+      </div>
 
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
-              Free, peer-led guidance, past papers, and admissions mentorship for
-              <span class="text-indigo-700">FAST-NUCES</span> students and future FASTians.
-            </h1>
+      <!-- In-Page Entry Preparation Trigger & Topic Selector -->
+      <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h3 class="text-base font-semibold text-slate-900">1. Entry Preparation</h3>
+          <p class="text-sm text-slate-500">
+            Browse preparation modules directly inside the website—no external redirect.
+          </p>
+        </div>
+        <button
+          id="open-entry-prep-btn"
+          type="button"
+          onclick="selectModule('all')"
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors shrink-0"
+        >
+          1. Entry Preparation
+        </button>
+      </div>
 
-            <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
-              Fasteriors brings together seniors, alumni, and incoming applicants across all five campuses so nobody has to navigate NU test prep, merit calculations, tough core courses, or semester planning alone.
-            </p>
+      <!-- Topic Tabs -->
+      <div id="prep-tabs" class="flex flex-wrap gap-2 pt-1" role="tablist" aria-label="Entry Preparation Topics">
+        <button
+          type="button"
+          data-topic="all"
+          onclick="selectModule('all')"
+          class="prep-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-indigo-600 text-white transition-colors"
+        >
+          All Modules
+        </button>
+        <button
+          type="button"
+          data-topic="basic-math"
+          onclick="selectModule('basic-math')"
+          class="prep-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
+        >
+          Basic Math
+        </button>
+        <button
+          type="button"
+          data-topic="advanced-math"
+          onclick="selectModule('advanced-math')"
+          class="prep-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
+        >
+          Advanced Math
+        </button>
+        <button
+          type="button"
+          data-topic="analytical-iq"
+          onclick="selectModule('analytical-iq')"
+          class="prep-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
+        >
+          Analytical &amp; IQ
+        </button>
+        <button
+          type="button"
+          data-topic="english-notes"
+          onclick="selectModule('english-notes')"
+          class="prep-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
+        >
+          English &amp; Past Notes
+        </button>
+      </div>
 
-            <!-- Primary CTAs -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
-              <a href="https://drive.google.com/drive/folders/11ZgfnlPA0_oJb24XDvX8iC4EoIqNZ4nI?usp=drive_link"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm hover:shadow transition-all">
-                <span>1. Entry Preparation</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a href="#admissions-hub" onclick="setActiveMode('aspiring')"
-                class="inline-flex items-center justify-center px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 shadow-2xs transition-all">
-                Explore Admissions Prep
-              </a>
-              <a href="#academic-hub" onclick="setActiveMode('current')"
-                class="inline-flex items-center justify-center px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 shadow-2xs transition-all">
-                Browse Academic Hub
-              </a>
-            </div>
-
-            <!-- Subtle Stats Badges -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
-                <div class="h-9 w-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-sm shrink-0">100%</div>
-                <div>
-                  <div class="text-sm font-bold text-slate-900">Free &amp; Non-Profit</div>
-                  <div class="text-xs text-slate-500">Zero paywalls or hidden fees</div>
-                </div>
-              </div>
-              <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
-                <div class="h-9 w-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-sm shrink-0">5+</div>
-                <div>
-                  <div class="text-sm font-bold text-slate-900">Multi-Campus Peer Network</div>
-                  <div class="text-xs text-slate-500">ISB, LHR, KHI, CFD &amp; PWR</div>
-                </div>
-              </div>
-              <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
-                <div class="h-9 w-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-sm shrink-0">📚</div>
-                <div>
-                  <div class="text-sm font-bold text-slate-900">Past Papers &amp; Merit Guides</div>
-                  <div class="text-xs text-slate-500">Curated by seniors &amp; toppers</div>
-                </div>
-              </div>
-            </div>
+      <!-- In-Page Entry Preparation Panel -->
+      <div id="entry-prep-panel" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-200">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">In-Page Study View</span>
+            <h4 id="active-module-title" class="text-lg font-semibold text-slate-900">All Entry Preparation Modules</h4>
           </div>
+          <span id="active-module-count" class="text-xs font-medium text-slate-500">4 structured sections ready</span>
+        </div>
 
-          <!-- Right Quick Spotlight Card (Dynamically reflects active mode) -->
-          <div class="lg:col-span-5">
-            <div id="hero-mode-card" class="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm space-y-5">
-              <div class="flex items-center justify-between gap-2">
-                <span id="hero-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700">
-                  Aspiring FASTians Mode Active
-                </span>
-                <span class="text-xs font-medium text-slate-400">Spring / Fall Cycle</span>
-              </div>
+        <!-- Structured Study Cards (Rendered via JS for clean filtering) -->
+        <div id="prep-modules-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
 
-              <h2 id="hero-card-title" class="text-xl font-bold text-slate-900">
-                Test Your NU Aggregate &amp; Admission Readiness
-              </h2>
-              <p id="hero-card-desc" class="text-sm text-slate-600 leading-relaxed">
-                Slide your Matric/O-Levels, FSc/A-Levels, and NU Entry Test marks below to preview a typical computing/engineering merit estimate and explore campus fit.
-              </p>
-
-              <!-- Mini Quick Preview inside Hero -->
-              <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-3">
-                <div class="flex items-center justify-between text-xs font-semibold text-slate-600">
-                  <span>Sample Aggregate Preview</span>
-                  <span id="hero-aggregate-readout" class="text-base font-extrabold text-indigo-700">76.50%</span>
-                </div>
-                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                  <div id="hero-aggregate-bar" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 rounded-full transition-all duration-200" style="width: 76.5%;"></div>
-                </div>
-                <p id="hero-aggregate-note" class="text-xs text-slate-500">
-                  Competitive zone for several campuses/programs; check exact yearly closing merits.
-                </p>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <button type="button" onclick="openModal('mentorship-modal')"
-                  class="text-sm font-semibold text-indigo-700 hover:text-indigo-800 underline underline-offset-4">
-                  Ask a Senior Mentor →
-                </button>
-                <button type="button" onclick="setActiveMode(currentMode === 'aspiring' ? 'current' : 'aspiring')"
-                  class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
-                  Switch Mode
-                </button>
-              </div>
-            </div>
+        <!-- Active Material / Notes Viewer Box -->
+        <div id="material-detail-box" class="rounded-xl bg-white border border-slate-200 p-4 sm:p-5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Selected Module Details</span>
+            <span id="detail-status-badge" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700">
+              Ready for Your Material
+            </span>
           </div>
+          <h5 id="detail-heading" class="text-base font-semibold text-slate-900">
+            1. Entry Preparation Overview
+          </h5>
+          <p id="detail-description" class="text-sm text-slate-600 leading-relaxed">
+            Click any module card above to inspect its study slot right here on the page. You can add your notes, formulas, practice questions, or links directly inside the HTML/data structure whenever you are ready.
+          </p>
         </div>
       </div>
-    </section>
 
-    <!-- =========================================================
-         3A. ASPIRING FASTIANS HUB (Admissions Timeline, Aggregate Calculator, Campus Tips)
-    ========================================================== -->
-    <section id="admissions-hub" class="py-14 sm:py-16 border-b border-slate-200/80 transition-opacity duration-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <!-- Section Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div class="space-y-2">
-            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-700">
-              <span>Aspiring FASTians Hub</span>
-              <span id="aspiring-status-pill" class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 normal-case font-semibold">Primary Focus</span>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Admissions Roadmap, Aggregate Simulator &amp; Campus Guide
-            </h2>
-            <p class="text-slate-600 max-w-3xl text-sm sm:text-base">
-              Everything future FASTians need to plan NU test preparation, understand aggregate weighting, and choose the right campus across Pakistan.
-            </p>
-          </div>
-        </div>
-
-        <!-- Main Grid: Aggregate Calculator (Left) + Admissions Checklist & Timeline (Right) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-          <!-- Interactive Aggregate Calculator Card -->
-          <div class="lg:col-span-6 rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-xs space-y-6">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <h3 class="text-xl font-bold text-slate-900">Interactive Sample Aggregate Calculator</h3>
-                <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                  Adjust sliders to model typical FAST-NUCES computing merit weights (10% Matric, 40% FSc/Part-I, 50% NU Test).
-                </p>
-              </div>
-              <button type="button" onclick="resetAggregateSliders()"
-                class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50">
-                Reset
-              </button>
-            </div>
-
-            <!-- Weighting Formula Pill Bar -->
-            <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 p-3 rounded-2xl border border-slate-200/70">
-              <div>
-                <div class="text-xs font-semibold text-slate-500">Matric / O-Lvl</div>
-                <div class="text-sm font-bold text-slate-800">10% Weight</div>
-              </div>
-              <div class="border-x border-slate-200">
-                <div class="text-xs font-semibold text-slate-500">FSc / A-Lvl</div>
-                <div class="text-sm font-bold text-slate-800">40% Weight</div>
-              </div>
-              <div>
-                <div class="text-xs font-semibold text-slate-500">NU Entry Test</div>
-                <div class="text-sm font-bold text-indigo-700">50% Weight</div>
-              </div>
-            </div>
-
-            <!-- Slider 1: Matric % -->
-            <div class="space-y-2">
-              <div class="flex justify-between items-center text-sm">
-                <label for="slider-matric" class="font-semibold text-slate-700">Matric / Equivalent Percentage</label>
-                <span id="val-matric" class="font-bold text-slate-900 bg-slate-100 px-2.5 py-0.5 rounded-lg">88%</span>
-              </div>
-              <input id="slider-matric" type="range" min="50" max="100" step="0.5" value="88"
-                oninput="updateAggregateCalculator()" class="w-full fasteriors-slider" />
-            </div>
-
-            <!-- Slider 2: FSc % -->
-            <div class="space-y-2">
-              <div class="flex justify-between items-center text-sm">
-                <label for="slider-fsc" class="font-semibold text-slate-700">FSc / Intermediate Percentage</label>
-                <span id="val-fsc" class="font-bold text-slate-900 bg-slate-100 px-2.5 py-0.5 rounded-lg">85%</span>
-              </div>
-              <input id="slider-fsc" type="range" min="50" max="100" step="0.5" value="85"
-                oninput="updateAggregateCalculator()" class="w-full fasteriors-slider" />
-            </div>
-
-            <!-- Slider 3: NU Test % -->
-            <div class="space-y-2">
-              <div class="flex justify-between items-center text-sm">
-                <label for="slider-nu" class="font-semibold text-slate-700">NU Admission Test Score (%)</label>
-                <span id="val-nu" class="font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-lg">68%</span>
-              </div>
-              <input id="slider-nu" type="range" min="20" max="100" step="0.5" value="68"
-                oninput="updateAggregateCalculator()" class="w-full fasteriors-slider" />
-            </div>
-
-            <!-- Calculated Output Box -->
-            <div class="rounded-2xl bg-gradient-to-br from-indigo-900 to-slate-900 text-white p-5 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs uppercase tracking-wider font-semibold text-indigo-200">Estimated Sample Aggregate</span>
-                <span id="calc-tier-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                  Strong Contender
-                </span>
-              </div>
-              <div class="flex items-baseline gap-3">
-                <span id="calc-aggregate-score" class="text-4xl font-extrabold tracking-tight">76.80%</span>
-                <span class="text-xs text-slate-300">Sample estimate (not an official merit list)</span>
-              </div>
-              <p id="calc-guidance-text" class="text-xs sm:text-sm text-slate-200 leading-relaxed pt-1">
-                Every +4% in your NU Test adds +2.00% to your aggregate. Prioritizing speed and accuracy in Basic Math, Advanced Math, and IQ yields high leverage.
-              </p>
-            </div>
-          </div>
-
-          <!-- Admissions Timeline & Prep Checklist -->
-          <div class="lg:col-span-6 space-y-6">
-            <div class="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-xs space-y-5">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xl font-bold text-slate-900">Admissions Timeline &amp; Prep Checklist</h3>
-                <span id="checklist-progress-label" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
-                  2 / 5 Done
-                </span>
-              </div>
-              <p class="text-sm text-slate-600">
-                Check off milestones as you prepare for FAST-NUCES admissions. Your progress updates live.
-              </p>
-
-              <div id="admissions-checklist" class="space-y-2.5">
-                <!-- Populated & managed cleanly via JS -->
-              </div>
-            </div>
-
-            <!-- NU Test Sections Quick Reference -->
-            <div class="rounded-3xl bg-indigo-50/70 border border-indigo-100 p-6 space-y-4">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Official Drive Archive</span>
-                  <h4 class="font-bold text-slate-900 text-base">1. Entry Preparation Folder &amp; Test Focus Areas</h4>
-                </div>
-                <a href="https://drive.google.com/drive/folders/11ZgfnlPA0_oJb24XDvX8iC4EoIqNZ4nI?usp=drive_link"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-2xs transition-colors shrink-0">
-                  <span>Open 1. Entry Preparation</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Access the shared <strong class="text-slate-800">1. Entry Preparation</strong> Google Drive folder for NU test practice sets, notes, and admission prep files curated for aspiring FASTians.
-              </p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
-                <div class="bg-white p-3 rounded-xl border border-indigo-100/80">
-                  <span class="font-bold text-indigo-800">Advanced &amp; Basic Math:</span>
-                  <span class="text-slate-600"> Functions, conic sections, trigonometry, matrices &amp; time-speed word problems.</span>
-                </div>
-                <div class="bg-white p-3 rounded-xl border border-indigo-100/80">
-                  <span class="font-bold text-indigo-800">Analytical / IQ &amp; English:</span>
-                  <span class="text-slate-600"> Pattern sequences, logical deductions, comprehension &amp; vocabulary accuracy.</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Campus Selection Tips Across All 5 Campuses -->
-        <div class="space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h3 class="text-xl font-bold text-slate-900">Campus Selection Tips Across FAST-NUCES</h3>
-              <p class="text-sm text-slate-600">Compare campus culture, commute context, and peer community notes before locking preferences.</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5" id="campus-filter-pills">
-              <!-- Campus filter buttons generated via JS -->
-            </div>
-          </div>
-
-          <div id="campus-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <!-- Campus cards rendered via JS -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         3B. CURRENT FASTIANS HUB (Courses & Past Papers, Study Groups, GPA Tips)
-    ========================================================== -->
-    <section id="academic-hub" class="py-14 sm:py-16 bg-slate-50/80 border-b border-slate-200/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <!-- Section Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div class="space-y-2">
-            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700">
-              <span>Current FASTians Hub</span>
-              <span id="current-status-pill" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 normal-case font-semibold">Student Toolkit</span>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Course Resources, Past Papers &amp; CGPA Planning
-            </h2>
-            <p class="text-slate-600 max-w-3xl text-sm sm:text-base">
-              Filter curated past papers, lab guides, and exam prep sheets for foundational FAST courses, join peer study groups, and plan semester GPA targets.
-            </p>
-          </div>
-
-          <button type="button" onclick="openModal('study-group-modal')"
-            class="self-start md:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-xs transition-colors">
-            <span>Join or Start Study Group</span>
-          </button>
-        </div>
-
-        <!-- Filter Bar for Course Resources -->
-        <div class="rounded-3xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Department Filter -->
-            <div>
-              <label for="filter-dept" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Department</label>
-              <select id="filter-dept" onchange="renderCourseResources()"
-                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
-                <option value="ALL">All Departments</option>
-                <option value="CS / SE / AI">Computing (CS / SE / AI)</option>
-                <option value="EE / CE">Electrical &amp; Computer Eng.</option>
-                <option value="Sciences & GenEd">Sciences &amp; General Ed</option>
-              </select>
-            </div>
-
-            <!-- Semester Filter -->
-            <div>
-              <label for="filter-semester" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Semester</label>
-              <select id="filter-semester" onchange="renderCourseResources()"
-                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
-                <option value="ALL">All Semesters</option>
-                <option value="Semester 1">Semester 1</option>
-                <option value="Semester 2">Semester 2</option>
-                <option value="Semester 3">Semester 3</option>
-              </select>
-            </div>
-
-            <!-- Course Filter -->
-            <div>
-              <label for="filter-course" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Core Course</label>
-              <select id="filter-course" onchange="renderCourseResources()"
-                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
-                <option value="ALL">All Courses</option>
-                <option value="Programming Fundamentals">Programming Fundamentals (PF)</option>
-                <option value="OOP">Object-Oriented Programming (OOP)</option>
-                <option value="Data Structures">Data Structures (DS)</option>
-                <option value="Calculus">Calculus &amp; Analytical Geometry</option>
-                <option value="Discrete Structures">Discrete Structures</option>
-              </select>
-            </div>
-
-            <!-- Search Input -->
-            <div>
-              <label for="filter-search" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Keyword Search</label>
-              <input id="filter-search" type="text" oninput="renderCourseResources()" placeholder="e.g. pointers, trees, mid-1..."
-                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none" />
-            </div>
-          </div>
-
-          <!-- Course Resource Cards Grid -->
-          <div id="course-resources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
-            <!-- Populated via JS -->
-          </div>
-
-          <!-- Highlighted Entry Preparation Drive Card inside Resource Hub -->
-          <div class="rounded-2xl bg-gradient-to-r from-indigo-50 via-white to-emerald-50/60 border border-indigo-200/80 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-600 text-white">Featured Drive</span>
-                <span class="text-xs font-semibold text-slate-600">Aspiring FASTians • NU Test &amp; Admission Prep</span>
-              </div>
-              <h4 class="font-bold text-slate-900 text-base">1. Entry Preparation — Shared Google Drive Folder</h4>
-              <p class="text-xs sm:text-sm text-slate-600">
-                Direct access to shared entry test preparation files and past practice materials for FAST-NUCES applicants.
-              </p>
-            </div>
-            <a href="https://drive.google.com/drive/folders/11ZgfnlPA0_oJb24XDvX8iC4EoIqNZ4nI?usp=drive_link"
-               target="_blank"
-               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-300 shadow-2xs transition-colors shrink-0">
-              <span>1. Entry Preparation</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         3C. PEER MENTORSHIP & COMMUNITY BOARD
-    ========================================================== -->
-    <section id="mentorship-hub" class="py-14 sm:py-16 bg-white">
-      <div id="community-board" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <!-- Section Header + CTA -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div class="space-y-2">
-            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-700">
-              <span>Peer Mentorship &amp; Community Board</span>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Connect With FASTian Mentors &amp; Share Community Notes
-            </h2>
-            <p class="text-slate-600 max-w-3xl text-sm sm:text-base">
-              Aspiring students can request 1-on-1 guidance from current FASTians, and current students can volunteer to mentor or post helpful study/admissions threads.
-            </p>
-          </div>
-
-          <button type="button" onclick="openModal('mentorship-modal')"
-            class="self-start md:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs transition-colors">
-            <span>+ Post a Question / Request Mentorship</span>
-          </button>
-        </div>
-
-        <!-- Category Filter Tabs -->
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-          <div id="community-filter-tabs" class="flex flex-wrap gap-2">
-            <!-- Filter buttons rendered via JS -->
-          </div>
-          <span id="community-count-label" class="text-xs font-semibold text-slate-500">Showing posts</span>
-        </div>
-
-        <!-- Community & Mentorship Cards Grid -->
-        <div id="community-posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- Populated via JS -->
-        </div>
+      <!-- Notice for Upcoming Study Material -->
+      <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-4 py-3.5 text-sm text-slate-600">
+        More study material, practice sets, and preparation notes will be added here soon.
       </div>
     </section>
   </main>
 
-  <!-- =========================================================
-       4. NON-PROFIT TRANSPARENCY & CAMPUS SPIRIT FOOTER
-  ========================================================== -->
-  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
-        <!-- Non-Profit Ethos -->
-        <div class="lg:col-span-5 space-y-3">
-          <div class="flex items-center gap-2.5">
-            <div class="h-9 w-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-extrabold text-sm">
-              F
-            </div>
-            <span class="text-lg font-extrabold text-white">Fasteriors</span>
-            <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">
-              Open &amp; Free
-            </span>
-          </div>
-          <p class="text-sm text-slate-400 leading-relaxed">
-            Fasteriors is an independent, student-led non-profit initiative built to make FAST-NUCES admissions guidance, past paper archives, and peer mentorship accessible to everyone—regardless of background or financial means.
-          </p>
-          <p class="text-xs text-slate-400">
-            <strong class="text-slate-200">Transparency Note:</strong> No paid coaching upsells, no gatekept notes, and community-submitted resources are reviewed by student volunteers.
-          </p>
-        </div>
-
-        <!-- Campuses Covered -->
-        <div class="lg:col-span-4 space-y-3">
-          <h3 class="text-sm font-bold uppercase tracking-wider text-white">Campuses in Our Peer Network</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold border border-slate-700/80">Islamabad</span>
-            <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold border border-slate-700/80">Lahore</span>
-            <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold border border-slate-700/80">Karachi</span>
-            <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold border border-slate-700/80">Chiniot-Faisalabad (CFD)</span>
-            <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold border border-slate-700/80">Peshawar</span>
-          </div>
-          <p class="text-xs text-slate-400 leading-relaxed pt-1">
-            Uniting FASTians across every campus through shared study habits, honest advice, and mutual support.
-          </p>
-        </div>
-
-        <!-- Quick Links -->
-        <div class="lg:col-span-3 space-y-3">
-          <h3 class="text-sm font-bold uppercase tracking-wider text-white">Quick Navigation</h3>
-          <ul class="space-y-2 text-sm">
-            <li>
-              <a href="https://drive.google.com/drive/folders/11ZgfnlPA0_oJb24XDvX8iC4EoIqNZ4nI?usp=drive_link"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                class="text-indigo-300 hover:text-indigo-200 font-semibold transition-colors">
-                1. Entry Preparation (Drive) ↗
-              </a>
-            </li>
-            <li><a href="#admissions-hub" onclick="setActiveMode('aspiring')" class="hover:text-white transition-colors">Admissions &amp; Aggregate Tool</a></li>
-            <li><a href="#academic-hub" onclick="setActiveMode('current')" class="hover:text-white transition-colors">Past Papers &amp; Course Hub</a></li>
-            <li><a href="#community-board" class="hover:text-white transition-colors">Mentorship &amp; Q&amp;A Board</a></li>
-            <li>
-              <button type="button" onclick="openModal('mentorship-modal')" class="text-emerald-400 hover:text-emerald-300 font-medium transition-colors">
-                Volunteer or Request Guidance →
-              </button>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-        <p>© <span id="footer-year">2026</span> Fasteriors Peer Community. Built by students, for aspiring &amp; current FASTians.</p>
-        <p>Community-driven • Non-commercial • Student-supported</p>
-      </div>
+  <!-- Simple Footer -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Fasteriors — Free Non-Profit Entry Preparation Portal</span>
+      <span>Built for FAST-NUCES Students &amp; Aspiring FASTians</span>
     </div>
   </footer>
 
-  <!-- =========================================================
-       5. MODALS (Post Question / Mentorship & Study Group)
-  ========================================================== -->
-
-  <!-- Post a Question / Request Mentorship Modal -->
-  <div id="mentorship-modal" role="dialog" aria-modal="true" aria-labelledby="mentorship-modal-title"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Fasteriors Community</span>
-          <h3 id="mentorship-modal-title" class="text-xl font-bold text-slate-900 mt-0.5">
-            Post a Question or Request Mentorship
-          </h3>
-        </div>
-        <button type="button" onclick="closeModal('mentorship-modal')" aria-label="Close modal"
-          class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
-      </div>
-
-      <form id="mentorship-form" onsubmit="handleMentorshipSubmit(event)" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="post-author" class="block text-xs font-bold text-slate-700 mb-1">Your Name / Handle</label>
-            <input id="post-author" type="text" required placeholder="e.g. Ayesha K."
-              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none" />
-          </div>
-          <div>
-            <label for="post-campus" class="block text-xs font-bold text-slate-700 mb-1">Target / Current Campus</label>
-            <select id="post-campus"
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
-              <option value="Islamabad">Islamabad</option>
-              <option value="Lahore">Lahore</option>
-              <option value="Karachi">Karachi</option>
-              <option value="CFD">CFD</option>
-              <option value="Peshawar">Peshawar</option>
-              <option value="All Campuses">All Campuses</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="post-role" class="block text-xs font-bold text-slate-700 mb-1">I am an...</label>
-            <select id="post-role"
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
-              <option value="Aspiring FASTian">Aspiring FASTian</option>
-              <option value="Current FASTian">Current FASTian</option>
-              <option value="Senior / Alumni Mentor">Senior / Alumni Mentor</option>
-            </select>
-          </div>
-          <div>
-            <label for="post-category" class="block text-xs font-bold text-slate-700 mb-1">Board Category</label>
-            <select id="post-category"
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
-              <option value="Mentorship Request">Mentorship Request</option>
-              <option value="Admissions & NU Test">Admissions &amp; NU Test</option>
-              <option value="Volunteer Mentor">Volunteer Mentor</option>
-              <option value="Course & Study Notes">Course &amp; Study Notes</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label for="post-title" class="block text-xs font-bold text-slate-700 mb-1">Topic / Headline</label>
-          <input id="post-title" type="text" required placeholder="e.g. Looking for NU Test math pacing advice or OOP pointers notes"
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none" />
-        </div>
-
-        <div>
-          <label for="post-body" class="block text-xs font-bold text-slate-700 mb-1">Details / How Can Peers Help?</label>
-          <textarea id="post-body" rows="3" required placeholder="Share your context, questions, or what mentorship/notes you're offering..."
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"></textarea>
-        </div>
-
-        <div class="flex items-center justify-end gap-2.5 pt-2">
-          <button type="button" onclick="closeModal('mentorship-modal')"
-            class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
-          <button type="submit"
-            class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700">Publish to Board</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Join or Start Study Group Modal -->
-  <div id="study-group-modal" role="dialog" aria-modal="true" aria-labelledby="study-group-modal-title"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Academic Hub</span>
-          <h3 id="study-group-modal-title" class="text-xl font-bold text-slate-900 mt-0.5">
-            Start a Peer Study Circle
-          </h3>
-        </div>
-        <button type="button" onclick="closeModal('study-group-modal')" aria-label="Close modal"
-          class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
-      </div>
-
-      <form id="study-group-form" onsubmit="handleStudyGroupSubmit(event)" class="space-y-4">
-        <div>
-          <label for="sg-course" class="block text-xs font-bold text-slate-700 mb-1">Course Name</label>
-          <select id="sg-course"
-            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none">
-            <option value="Programming Fundamentals">Programming Fundamentals</option>
-            <option value="OOP">Object-Oriented Programming</option>
-            <option value="Data Structures">Data Structures</option>
-            <option value="Calculus">Calculus</option>
-            <option value="Discrete Structures">Discrete Structures</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="sg-campus" class="block text-xs font-bold text-slate-700 mb-1">Campus / Format</label>
-          <input id="sg-campus" type="text" required placeholder="e.g. Lahore Campus Library / Online Discord"
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none" />
-        </div>
-
-        <div>
-          <label for="sg-focus" class="block text-xs font-bold text-slate-700 mb-1">Session Focus</label>
-          <input id="sg-focus" type="text" required placeholder="e.g. Mid-1 past paper walkthrough & recursion dry runs"
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none" />
-        </div>
-
-        <div class="flex items-center justify-end gap-2.5 pt-2">
-          <button type="button" onclick="closeModal('study-group-modal')"
-            class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
-          <button type="submit"
-            class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700">Create Study Circle</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       6. CLIENT-SIDE STATE & INTERACTIVITY LOGIC
-  ========================================================== -->
   <script>
-    // ---------------------------------------------------------
-    // Application State
-    // ---------------------------------------------------------
-    let currentMode = 'aspiring'; // 'aspiring' | 'current'
-    let selectedCampusFilter = 'ALL';
-    let selectedCommunityCategory = 'ALL';
-    let toastTimeout = null;
-
-    // Admissions Checklist Items
-    const checklistItems = [
-      { id: 'c1', text: 'Understand NU test syllabus & time management per section', done: true },
-      { id: 'c2', text: 'Gather Matric/O-Level and FSc/A-Level marksheets & equivalence info', done: true },
-      { id: 'c3', text: 'Practice timed mock sets across Basic Math, Advanced Math & IQ', done: false },
-      { id: 'c4', text: 'Research campus preferences (ISB, LHR, KHI, CFD, PWR) & travel/hostel options', done: false },
-      { id: 'c5', text: 'Connect with a senior mentor on Fasteriors for honest program & campus Q&A', done: false }
-    ];
-
-    // Campus Selection Guidance Data
-    const campusesData = [
+    // Structured Entry Preparation modules where you can easily add material later
+    const entryPrepModules = [
       {
-        name: 'Islamabad',
-        tag: 'Capital Campus',
-        summary: 'Known for a structured academic pace, active tech societies, and strong computing & engineering peer culture.',
-        tip: 'Plan commute routes early and balance self-study with hands-on coding/lab practice from semester one.'
+        id: 'basic-math',
+        code: '01',
+        title: 'Basic Mathematics',
+        summary: 'Add arithmetic, percentages, ratios, algebra, and speed-problem notes here.',
+        notes: 'Placeholder slot for Basic Math notes, formula sheets, and timed practice sets for FAST-NUCES entry test preparation.'
       },
       {
-        name: 'Lahore',
-        tag: 'Historic Hub',
-        summary: 'Large student body, vibrant club ecosystem, and intense competitive spirit around core programming and math.',
-        tip: 'Build consistent weekly study habits early—peer study groups help keep pace across heavy semesters.'
+        id: 'advanced-math',
+        code: '02',
+        title: 'Advanced Mathematics',
+        summary: 'Add functions, trigonometry, matrices, conic sections, and calculus summaries here.',
+        notes: 'Placeholder slot for Advanced Math topic checklists, key identities, and solved practice problems.'
       },
       {
-        name: 'Karachi',
-        tag: 'Coastal Hub',
-        summary: 'Diverse student community, lively societies, and strong industry exposure across Pakistan’s financial & tech center.',
-        tip: 'Factor daily commute times into your routine and connect with seniors for practical lab & exam strategies.'
+        id: 'analytical-iq',
+        code: '03',
+        title: 'Analytical & IQ',
+        summary: 'Add number series, logical reasoning, puzzles, and time-management tips here.',
+        notes: 'Placeholder slot for Analytical & IQ reasoning drills, pattern strategies, and mock test notes.'
       },
       {
-        name: 'CFD',
-        tag: 'Chiniot-Faisalabad',
-        summary: 'Tight-knit campus atmosphere where students collaborate closely on coursework, projects, and exam prep.',
-        tip: 'Take advantage of accessible peer help and stay consistent with lab submissions and quizzes.'
-      },
-      {
-        name: 'Peshawar',
-        tag: 'Northern Hub',
-        summary: 'Focused learning environment with supportive senior-junior bonds and dedicated computing & engineering cohorts.',
-        tip: 'Ask upperclassmen early about course prerequisites and effective ways to review lecture concepts.'
+        id: 'english-notes',
+        code: '04',
+        title: 'English & General Prep',
+        summary: 'Add vocabulary lists, grammar rules, comprehension tips, and admission guidance here.',
+        notes: 'Placeholder slot for English preparation notes, reading passages, and entry test guidance.'
       }
     ];
 
-    // Course Resources & Past Papers Data
-    const courseResources = [
-      {
-        id: 'r-entry-prep',
-        title: '1. Entry Preparation — NU Test & Admissions Drive Folder',
-        course: 'Programming Fundamentals',
-        dept: 'CS / SE / AI',
-        semester: 'Semester 1',
-        type: 'Google Drive Folder',
-        campusNote: 'Aspiring FASTians • All Campuses',
-        summary: 'Official community folder for NU entry test practice sets, math/IQ prep notes, and admission guidance.',
-        driveUrl: 'https://drive.google.com/drive/folders/11ZgfnlPA0_oJb24XDvX8iC4EoIqNZ4nI?usp=drive_link'
-      },
-      {
-        id: 'r1',
-        title: 'PF Mid-1 & Final Past Paper Pack + Dry-Run Sheet',
-        course: 'Programming Fundamentals',
-        dept: 'CS / SE / AI',
-        semester: 'Semester 1',
-        type: 'Past Papers & Notes',
-        campusNote: 'All Campuses',
-        summary: 'Covers loops, nested conditions, 1D/2D arrays, functions, and trace-table practice problems.'
-      },
-      {
-        id: 'r2',
-        title: 'Calculus Limits, Derivatives & Integration Problem Set',
-        course: 'Calculus',
-        dept: 'Sciences & GenEd',
-        semester: 'Semester 1',
-        type: 'Practice Sheet',
-        campusNote: 'ISB • LHR • KHI • CFD • PWR',
-        summary: 'Curated exam-style calculus exercises with step-by-step hints focused on speed and accuracy.'
-      },
-      {
-        id: 'r3',
-        title: 'OOP Pointers, Dynamic Memory & Polymorphism Guide',
-        course: 'OOP',
-        dept: 'CS / SE / AI',
-        semester: 'Semester 2',
-        type: 'Concept Guide',
-        campusNote: 'Computing Core',
-        summary: 'Clear breakdown of constructors, destructors, operator overloading, inheritance, and common pitfalls.'
-      },
-      {
-        id: 'r4',
-        title: 'Discrete Structures Logic, Proofs & Graph Theory Notes',
-        course: 'Discrete Structures',
-        dept: 'CS / SE / AI',
-        semester: 'Semester 2',
-        type: 'Lecture Summary',
-        campusNote: 'All Campuses',
-        summary: 'Concise summary sheets on propositional logic, induction, relations, combinatorics, and trees.'
-      },
-      {
-        id: 'r5',
-        title: 'Data Structures Past Papers: Linked Lists, Stacks, Queues & BSTs',
-        course: 'Data Structures',
-        dept: 'CS / SE / AI',
-        semester: 'Semester 3',
-        type: 'Past Papers',
-        campusNote: 'Core CS / SE / AI',
-        summary: 'High-value past paper questions on pointer manipulation, recursion, tree traversals, and complexity.'
-      },
-      {
-        id: 'r6',
-        title: 'Foundational Engineering & Circuit/Logic Lab Checklist',
-        course: 'Calculus',
-        dept: 'EE / CE',
-        semester: 'Semester 1',
-        type: 'Lab & Exam Prep',
-        campusNote: 'EE / CE Cohorts',
-        summary: 'Practical tips for lab reports, viva readiness, and mathematical foundations in early semesters.'
-      }
-    ];
+    let currentTopic = 'all';
+    let selectedDetailId = null;
 
-    // Peer Study Groups Data
-    const studyGroups = [
-      {
-        id: 'sg1',
-        course: 'Data Structures',
-        campus: 'Islamabad & Online',
-        focus: 'Binary search trees, recursion tracing & past paper drills',
-        members: 14,
-        joined: false
-      },
-      {
-        id: 'sg2',
-        course: 'Programming Fundamentals',
-        campus: 'Lahore Campus',
-        focus: 'Array & function problem-solving for first-semester students',
-        members: 19,
-        joined: false
-      },
-      {
-        id: 'sg3',
-        course: 'Discrete Structures',
-        campus: 'Karachi & Online',
-        focus: 'Proof techniques, sets, relations & weekly quiz prep',
-        members: 11,
-        joined: false
-      }
-    ];
+    function selectModule(topic) {
+      currentTopic = topic;
 
-    // Community & Mentorship Board Posts
-    let communityPosts = [
-      {
-        id: 'p1',
-        author: 'Zainab M.',
-        role: 'Senior / Alumni Mentor',
-        campus: 'Islamabad',
-        category: 'Volunteer Mentor',
-        title: 'Offering free 1-on-1 NU Test pacing & campus selection calls for aspirants',
-        body: 'Happy to review your prep schedule, share how I managed time during the NU test, and answer honest questions about student life.',
-        helpfulCount: 18,
-        endorsed: false
-      },
-      {
-        id: 'p2',
-        author: 'Bilal A.',
-        role: 'Aspiring FASTian',
-        campus: 'Lahore',
-        category: 'Admissions & NU Test',
-        title: 'How much time should I dedicate daily to Basic vs. Advanced Math in the last 6 weeks?',
-        body: 'FSc exams just wrapped up and I want a realistic daily split so I do not burn out before the NU entry test.',
-        helpfulCount: 12,
-        endorsed: false
-      },
-      {
-        id: 'p3',
-        author: 'Hammad R.',
-        role: 'Current FASTian',
-        campus: 'Karachi',
-        category: 'Course & Study Notes',
-        title: 'Shared annotated notes for OOP operator overloading & deep vs. shallow copy',
-        body: 'Put together clear examples showing where memory bugs usually happen in lab evaluations and midterms.',
-        helpfulCount: 24,
-        endorsed: false
-      },
-      {
-        id: 'p4',
-        author: 'Sana T.',
-        role: 'Current FASTian',
-        campus: 'CFD',
-        category: 'Mentorship Request',
-        title: 'Looking for a senior’s advice on balancing DS assignments with Discrete Structures',
-        body: 'Second-year computing student looking for weekly planning habits to stay ahead of deadlines without pulling all-nighters.',
-        helpfulCount: 9,
-        endorsed: false
-      }
-    ];
+      // Update active tab styling
+      document.querySelectorAll('.prep-tab').forEach((btn) => {
+        const isActive = btn.getAttribute('data-topic') === topic;
+        btn.className = isActive
+          ? 'prep-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-indigo-600 text-white transition-colors'
+          : 'prep-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors';
+      });
 
-    // ---------------------------------------------------------
-    // Toast Helper (replaces alert())
-    // ---------------------------------------------------------
-    function showToast(message, isSuccess = true) {
-      const banner = document.getElementById('toast-banner');
-      const msgEl = document.getElementById('toast-message');
-      const iconEl = document.getElementById('toast-icon');
+      const visibleModules = topic === 'all'
+        ? entryPrepModules
+        : entryPrepModules.filter((m) => m.id === topic);
 
-      if (!banner || !msgEl || !iconEl) return;
+      const titleEl = document.getElementById('active-module-title');
+      const countEl = document.getElementById('active-module-count');
+      const gridEl = document.getElementById('prep-modules-grid');
 
-      msgEl.textContent = message;
-      iconEl.textContent = isSuccess ? '✓' : 'i';
-      iconEl.className = isSuccess
-        ? 'mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold'
-        : 'mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold';
-
-      banner.classList.remove('hidden');
-
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        hideToast();
-      }, 3600);
-    }
-
-    function hideToast() {
-      const banner = document.getElementById('toast-banner');
-      if (banner) banner.classList.add('hidden');
-    }
-
-    // ---------------------------------------------------------
-    // Mobile Navigation Toggle
-    // ---------------------------------------------------------
-    function toggleMobileMenu() {
-      const drawer = document.getElementById('mobile-nav-drawer');
-      const btn = document.getElementById('mobile-menu-btn');
-      if (!drawer || !btn) return;
-      const isHidden = drawer.classList.contains('hidden');
-      drawer.classList.toggle('hidden', !isHidden);
-      btn.setAttribute('aria-expanded', String(isHidden));
-    }
-
-    function closeMobileMenu() {
-      const drawer = document.getElementById('mobile-nav-drawer');
-      const btn = document.getElementById('mobile-menu-btn');
-      if (drawer) drawer.classList.add('hidden');
-      if (btn) btn.setAttribute('aria-expanded', 'false');
-    }
-
-    // ---------------------------------------------------------
-    // Modal Helpers
-    // ---------------------------------------------------------
-    function openModal(modalId) {
-      const modal = document.getElementById(modalId);
-      if (!modal) return;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModal(modalId) {
-      const modal = document.getElementById(modalId);
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // Close modals when clicking backdrop
-    document.addEventListener('click', (e) => {
-      if (e.target && e.target.getAttribute('role') === 'dialog') {
-        e.target.classList.add('hidden');
-        e.target.classList.remove('flex');
-      }
-    });
-
-    // ---------------------------------------------------------
-    // Mode Switcher ('Aspiring FASTians' vs 'Current FASTians')
-    // ---------------------------------------------------------
-    function setActiveMode(mode) {
-      currentMode = mode;
-
-      const btnAspiring = document.getElementById('mode-btn-aspiring');
-      const btnCurrent = document.getElementById('mode-btn-current');
-      const admissionsSection = document.getElementById('admissions-hub');
-      const academicSection = document.getElementById('academic-hub');
-      const aspiringPill = document.getElementById('aspiring-status-pill');
-      const currentPill = document.getElementById('current-status-pill');
-
-      const heroBadge = document.getElementById('hero-badge');
-      const heroTitle = document.getElementById('hero-card-title');
-      const heroDesc = document.getElementById('hero-card-desc');
-
-      if (mode === 'aspiring') {
-        btnAspiring.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-2xs transition-all duration-150';
-        btnCurrent.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all duration-150';
-
-        admissionsSection.classList.remove('opacity-70');
-        academicSection.classList.add('opacity-85');
-        aspiringPill.textContent = 'Primary Focus';
-        currentPill.textContent = 'Also Available';
-
-        if (heroBadge && heroTitle && heroDesc) {
-          heroBadge.textContent = 'Aspiring FASTians Mode Active';
-          heroBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700';
-          heroTitle.textContent = 'Test Your NU Aggregate & Admission Readiness';
-          heroDesc.textContent = 'Slide your Matric/O-Levels, FSc/A-Levels, and NU Entry Test marks below to preview a typical computing/engineering merit estimate and explore campus fit.';
-        }
+      if (topic === 'all') {
+        titleEl.textContent = 'All Entry Preparation Modules';
       } else {
-        btnCurrent.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow-2xs transition-all duration-150';
-        btnAspiring.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all duration-150';
-
-        academicSection.classList.remove('opacity-85');
-        admissionsSection.classList.add('opacity-75');
-        currentPill.textContent = 'Primary Focus';
-        aspiringPill.textContent = 'Also Available';
-
-        if (heroBadge && heroTitle && heroDesc) {
-          heroBadge.textContent = 'Current FASTians Mode Active';
-          heroBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700';
-          heroTitle.textContent = 'Past Papers, Core Courses & Peer Study Circles';
-          heroDesc.textContent = 'Access curated study materials for PF, OOP, Data Structures, Calculus, and Discrete Structures—plus connect with mentors across all campuses.';
+        const match = entryPrepModules.find((m) => m.id === topic);
+        titleEl.textContent = match ? `${match.code}. ${match.title}` : 'Entry Preparation';
+        if (match) {
+          showModuleDetail(match.id);
         }
       }
-    }
 
-    // ---------------------------------------------------------
-    // Aggregate Calculator Logic
-    // ---------------------------------------------------------
-    function updateAggregateCalculator() {
-      const matric = parseFloat(document.getElementById('slider-matric').value) || 0;
-      const fsc = parseFloat(document.getElementById('slider-fsc').value) || 0;
-      const nu = parseFloat(document.getElementById('slider-nu').value) || 0;
+      countEl.textContent = `${visibleModules.length} ${visibleModules.length === 1 ? 'section' : 'sections'} shown`;
 
-      // Standard 10% Matric + 40% FSc + 50% NU Test weighting model
-      const aggregate = (matric * 0.10) + (fsc * 0.40) + (nu * 0.50);
-      const formatted = aggregate.toFixed(2) + '%';
-
-      document.getElementById('val-matric').textContent = matric.toFixed(matric % 1 === 0 ? 0 : 1) + '%';
-      document.getElementById('val-fsc').textContent = fsc.toFixed(fsc % 1 === 0 ? 0 : 1) + '%';
-      document.getElementById('val-nu').textContent = nu.toFixed(nu % 1 === 0 ? 0 : 1) + '%';
-      document.getElementById('calc-aggregate-score').textContent = formatted;
-
-      // Sync with Hero Card preview
-      const heroReadout = document.getElementById('hero-aggregate-readout');
-      const heroBar = document.getElementById('hero-aggregate-bar');
-      const heroNote = document.getElementById('hero-aggregate-note');
-
-      if (heroReadout) heroReadout.textContent = formatted;
-      if (heroBar) {
-        const clampedWidth = Math.max(10, Math.min(100, aggregate));
-        heroBar.style.width = clampedWidth + '%';
-      }
-
-      const tierBadge = document.getElementById('calc-tier-badge');
-      const guidanceText = document.getElementById('calc-guidance-text');
-
-      if (aggregate >= 80) {
-        tierBadge.textContent = 'High Merit Zone';
-        tierBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/25 text-emerald-300 border border-emerald-400/40';
-        guidanceText.textContent = 'Strong sample aggregate across computing and engineering tracks. Keep practicing timed mocks to maintain test-day composure.';
-        if (heroNote) heroNote.textContent = 'Strong sample aggregate range; verify program & campus cutoffs for the current cycle.';
-      } else if (aggregate >= 72) {
-        tierBadge.textContent = 'Competitive Contender';
-        tierBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-400/25 text-indigo-200 border border-indigo-300/40';
-        guidanceText.textContent = 'Solid baseline. Because the NU test carries 50% weight, raising your test score by +6% adds +3.00% to your aggregate.';
-        if (heroNote) heroNote.textContent = 'Competitive zone for several campuses/programs; check exact yearly closing merits.';
-      } else {
-        tierBadge.textContent = 'Growth Opportunity';
-        tierBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400/25 text-amber-200 border border-amber-300/40';
-        guidanceText.textContent = 'Focus on high-frequency math & analytical question types and review mistakes after every practice set to lift your NU score.';
-        if (heroNote) heroNote.textContent = 'Focus on targeted NU test practice to boost your sample aggregate.';
-      }
-    }
-
-    function resetAggregateSliders() {
-      document.getElementById('slider-matric').value = 88;
-      document.getElementById('slider-fsc').value = 85;
-      document.getElementById('slider-nu').value = 68;
-      updateAggregateCalculator();
-      showToast('Aggregate sliders reset to sample defaults.', false);
-    }
-
-    // ---------------------------------------------------------
-    // Admissions Checklist Render & Toggle
-    // ---------------------------------------------------------
-    function renderChecklist() {
-      const container = document.getElementById('admissions-checklist');
-      const label = document.getElementById('checklist-progress-label');
-      if (!container) return;
-
-      const completedCount = checklistItems.filter((item) => item.done).length;
-      if (label) {
-        label.textContent = `${completedCount} / ${checklistItems.length} Done`;
-      }
-
-      container.innerHTML = checklistItems.map((item) => `
-        <label class="flex items-start gap-3 p-3 rounded-2xl border ${item.done ? 'bg-emerald-50/50 border-emerald-200/80' : 'bg-slate-50/80 border-slate-200/80 hover:border-indigo-200'} cursor-pointer transition-colors">
-          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')"
-            class="mt-0.5 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
-          <span class="text-sm ${item.done ? 'line-through text-slate-500' : 'text-slate-800 font-medium'}">${escapeHtml(item.text)}</span>
-        </label>
-      `).join('');
-    }
-
-    function toggleChecklistItem(id) {
-      const item = checklistItems.find((c) => c.id === id);
-      if (!item) return;
-      item.done = !item.done;
-      renderChecklist();
-    }
-
-    // ---------------------------------------------------------
-    // Campus Selection Tips Render
-    // ---------------------------------------------------------
-    function renderCampusSection() {
-      const filterContainer = document.getElementById('campus-filter-pills');
-      const cardsGrid = document.getElementById('campus-cards-grid');
-      if (!filterContainer || !cardsGrid) return;
-
-      const options = ['ALL', ...campusesData.map((c) => c.name)];
-      filterContainer.innerHTML = options.map((opt) => {
-        const active = selectedCampusFilter === opt;
-        const text = opt === 'ALL' ? 'All Campuses' : opt;
+      gridEl.innerHTML = visibleModules.map((mod) => {
+        const isSelected = selectedDetailId === mod.id;
         return `
-          <button type="button" onclick="selectCampusFilter('${opt}')"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
-              active
-                ? 'bg-indigo-600 text-white'
-                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
-            }">
-            ${text}
-          </button>
-        `;
-      }).join('');
-
-      const filtered = selectedCampusFilter === 'ALL'
-        ? campusesData
-        : campusesData.filter((c) => c.name === selectedCampusFilter);
-
-      cardsGrid.innerHTML = filtered.map((campus) => `
-        <div class="rounded-2xl bg-white border border-slate-200/90 p-5 shadow-2xs flex flex-col justify-between gap-3">
-          <div class="space-y-2">
+          <button
+            type="button"
+            onclick="showModuleDetail('${mod.id}')"
+            class="text-left rounded-xl bg-white border ${isSelected ? 'border-indigo-500 ring-2 ring-indigo-100' : 'border-slate-200 hover:border-indigo-300'} p-4 transition-all space-y-1.5"
+          >
             <div class="flex items-center justify-between gap-2">
-              <h4 class="font-bold text-slate-900 text-base">${escapeHtml(campus.name)}</h4>
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${escapeHtml(campus.tag)}</span>
+              <span class="text-xs font-semibold text-indigo-600">Module ${mod.code}</span>
+              <span class="text-xs text-slate-400">View in-page →</span>
             </div>
-            <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(campus.summary)}</p>
-          </div>
-          <div class="pt-3 border-t border-slate-100 text-xs text-slate-700">
-            <span class="font-bold text-indigo-700">Peer Tip:</span> ${escapeHtml(campus.tip)}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function selectCampusFilter(campusName) {
-      selectedCampusFilter = campusName;
-      renderCampusSection();
-    }
-
-    // ---------------------------------------------------------
-    // Course Resources & Past Papers Render
-    // ---------------------------------------------------------
-    function renderCourseResources() {
-      const grid = document.getElementById('course-resources-grid');
-      if (!grid) return;
-
-      const deptVal = document.getElementById('filter-dept').value;
-      const semVal = document.getElementById('filter-semester').value;
-      const courseVal = document.getElementById('filter-course').value;
-      const searchVal = (document.getElementById('filter-search').value || '').trim().toLowerCase();
-
-      const matches = courseResources.filter((res) => {
-        const deptOk = deptVal === 'ALL' || res.dept === deptVal;
-        const semOk = semVal === 'ALL' || res.semester === semVal;
-        const courseOk = courseVal === 'ALL' || res.course === courseVal;
-        const searchOk = !searchVal ||
-          res.title.toLowerCase().includes(searchVal) ||
-          res.course.toLowerCase().includes(searchVal) ||
-          res.summary.toLowerCase().includes(searchVal);
-        return deptOk && semOk && courseOk && searchOk;
-      });
-
-      if (matches.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full rounded-2xl bg-slate-50 border border-dashed border-slate-300 p-8 text-center space-y-2">
-            <p class="font-semibold text-slate-700">No matching course resources found for this filter combination.</p>
-            <button type="button" onclick="resetCourseFilters()" class="text-xs font-bold text-indigo-700 hover:underline">
-              Clear all filters
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = matches.map((res) => `
-        <article class="rounded-2xl bg-slate-50/70 hover:bg-white border border-slate-200/90 p-5 flex flex-col justify-between gap-4 transition-all">
-          <div class="space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${escapeHtml(res.course)}</span>
-              <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(res.semester)}</span>
-            </div>
-            <h4 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${escapeHtml(res.title)}</h4>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(res.summary)}</p>
-          </div>
-
-          <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">
-            <span class="text-[11px] font-medium text-slate-500">${escapeHtml(res.type)} • ${escapeHtml(res.campusNote)}</span>
-            ${res.driveUrl
-              ? `<a href="${escapeHtml(res.driveUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-indigo-700 hover:text-indigo-800 shrink-0">Open Drive ↗</a>`
-              : `<button type="button" onclick="previewResource('${escapeJs(res.title)}')" class="text-xs font-bold text-indigo-700 hover:text-indigo-800 shrink-0">Open Guide →</button>`
-            }
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function resetCourseFilters() {
-      document.getElementById('filter-dept').value = 'ALL';
-      document.getElementById('filter-semester').value = 'ALL';
-      document.getElementById('filter-course').value = 'ALL';
-      document.getElementById('filter-search').value = '';
-      renderCourseResources();
-    }
-
-    function previewResource(title) {
-      showToast(`Opened peer resource preview: "${title}" (Community archive).`);
-    }
-
-    // ---------------------------------------------------------
-    // Study Groups Render & Join / Create Handlers
-    // ---------------------------------------------------------
-    function renderStudyGroups() {
-      const container = document.getElementById('study-groups-list');
-      if (!container) return;
-
-      container.innerHTML = studyGroups.map((sg) => `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="font-bold text-slate-900 text-sm">${escapeHtml(sg.course)}</span>
-              <span class="text-xs px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600 font-medium">${escapeHtml(sg.campus)}</span>
-            </div>
-            <p class="text-xs text-slate-600">${escapeHtml(sg.focus)}</p>
-            <p class="text-[11px] font-semibold text-slate-500">${sg.members} peers participating</p>
-          </div>
-
-          <button type="button" onclick="toggleJoinStudyGroup('${sg.id}')"
-            class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${
-              sg.joined
-                ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                : 'bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200'
-            }">
-            ${sg.joined ? 'Joined ✓' : 'Join Circle'}
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function toggleJoinStudyGroup(id) {
-      const sg = studyGroups.find((g) => g.id === id);
-      if (!sg) return;
-      sg.joined = !sg.joined;
-      sg.members += sg.joined ? 1 : -1;
-      renderStudyGroups();
-      showToast(
-        sg.joined
-          ? `You joined the ${sg.course} peer study circle.`
-          : `Left the ${sg.course} peer study circle.`,
-        true
-      );
-    }
-
-    function handleStudyGroupSubmit(event) {
-      event.preventDefault();
-      const course = document.getElementById('sg-course').value;
-      const campus = document.getElementById('sg-campus').value.trim();
-      const focus = document.getElementById('sg-focus').value.trim();
-
-      if (!campus || !focus) return;
-
-      studyGroups.unshift({
-        id: 'sg-' + Date.now(),
-        course,
-        campus,
-        focus,
-        members: 1,
-        joined: true
-      });
-
-      renderStudyGroups();
-      closeModal('study-group-modal');
-      document.getElementById('study-group-form').reset();
-      showToast(`Created "${course}" study circle for ${campus}.`);
-    }
-
-    // ---------------------------------------------------------
-    // Community & Mentorship Board Render, Filter & Post Submission
-    // ---------------------------------------------------------
-    const communityCategories = [
-      'ALL',
-      'Mentorship Request',
-      'Admissions & NU Test',
-      'Volunteer Mentor',
-      'Course & Study Notes'
-    ];
-
-    function renderCommunityBoard() {
-      const tabsContainer = document.getElementById('community-filter-tabs');
-      const grid = document.getElementById('community-posts-grid');
-      const countLabel = document.getElementById('community-count-label');
-      if (!tabsContainer || !grid) return;
-
-      tabsContainer.innerHTML = communityCategories.map((cat) => {
-        const active = selectedCommunityCategory === cat;
-        const labelText = cat === 'ALL' ? 'All Posts' : cat;
-        return `
-          <button type="button" onclick="selectCommunityCategory('${cat}')"
-            class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
-              active
-                ? 'bg-slate-900 text-white'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-            }">
-            ${labelText}
+            <h5 class="text-base font-semibold text-slate-900">${mod.title}</h5>
+            <p class="text-sm text-slate-600 leading-relaxed">${mod.summary}</p>
           </button>
         `;
       }).join('');
 
-      const filtered = selectedCommunityCategory === 'ALL'
-        ? communityPosts
-        : communityPosts.filter((p) => p.category === selectedCommunityCategory);
+      // Smoothly bring the in-page panel into view if triggered from the main button
+      document.getElementById('entry-prep-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
 
-      if (countLabel) {
-        countLabel.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'post' : 'posts'}`;
-      }
+    function showModuleDetail(id) {
+      const mod = entryPrepModules.find((m) => m.id === id);
+      if (!mod) return;
+      selectedDetailId = id;
 
-      grid.innerHTML = filtered.map((post) => `
-        <article class="rounded-3xl bg-slate-50/70 border border-slate-200/90 p-5 sm:p-6 flex flex-col justify-between gap-4">
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">
-                ${escapeHtml(post.category)}
-              </span>
-              <span class="text-xs font-semibold text-slate-500">${escapeHtml(post.campus)}</span>
+      document.getElementById('detail-heading').textContent = `${mod.code}. ${mod.title}`;
+      document.getElementById('detail-description').textContent = mod.notes;
+
+      // Refresh card highlight without scrolling
+      const visibleModules = currentTopic === 'all'
+        ? entryPrepModules
+        : entryPrepModules.filter((m) => m.id === currentTopic);
+
+      document.getElementById('prep-modules-grid').innerHTML = visibleModules.map((item) => {
+        const isSelected = selectedDetailId === item.id;
+        return `
+          <button
+            type="button"
+            onclick="showModuleDetail('${item.id}')"
+            class="text-left rounded-xl bg-white border ${isSelected ? 'border-indigo-500 ring-2 ring-indigo-100' : 'border-slate-200 hover:border-indigo-300'} p-4 transition-all space-y-1.5"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-indigo-600">Module ${item.code}</span>
+              <span class="text-xs text-slate-400">View in-page →</span>
             </div>
-
-            <h3 class="font-bold text-slate-900 text-base leading-snug">${escapeHtml(post.title)}</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(post.body)}</p>
-          </div>
-
-          <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between gap-2">
-            <div class="text-xs">
-              <span class="font-bold text-slate-800">${escapeHtml(post.author)}</span>
-              <span class="text-slate-500"> • ${escapeHtml(post.role)}</span>
-            </div>
-
-            <button type="button" onclick="toggleEndorsePost('${post.id}')"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
-                post.endorsed
-                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                  : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
-              }">
-              <span>Helpful</span>
-              <span>(${post.helpfulCount})</span>
-            </button>
-          </div>
-        </article>
-      `).join('');
+            <h5 class="text-base font-semibold text-slate-900">${item.title}</h5>
+            <p class="text-sm text-slate-600 leading-relaxed">${item.summary}</p>
+          </button>
+        `;
+      }).join('');
     }
 
-    function selectCommunityCategory(cat) {
-      selectedCommunityCategory = cat;
-      renderCommunityBoard();
-    }
-
-    function toggleEndorsePost(postId) {
-      const post = communityPosts.find((p) => p.id === postId);
-      if (!post) return;
-      post.endorsed = !post.endorsed;
-      post.helpfulCount += post.endorsed ? 1 : -1;
-      renderCommunityBoard();
-    }
-
-    function handleMentorshipSubmit(event) {
-      event.preventDefault();
-      const author = document.getElementById('post-author').value.trim();
-      const campus = document.getElementById('post-campus').value;
-      const role = document.getElementById('post-role').value;
-      const category = document.getElementById('post-category').value;
-      const title = document.getElementById('post-title').value.trim();
-      const body = document.getElementById('post-body').value.trim();
-
-      if (!author || !title || !body) return;
-
-      communityPosts.unshift({
-        id: 'p-' + Date.now(),
-        author,
-        role,
-        campus,
-        category,
-        title,
-        body,
-        helpfulCount: 1,
-        endorsed: true
-      });
-
-      selectedCommunityCategory = 'ALL';
-      renderCommunityBoard();
-      closeModal('mentorship-modal');
-      document.getElementById('mentorship-form').reset();
-      showToast('Your post is now live on the Fasteriors community board.');
-    }
-
-    // ---------------------------------------------------------
-    // Basic HTML / JS String Escaping Helpers for Safe Rendering
-    // ---------------------------------------------------------
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function escapeJs(str) {
-      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-    }
-
-    // ---------------------------------------------------------
-    // Initial Boot
-    // ---------------------------------------------------------
+    // Initialize default view on page load
     document.addEventListener('DOMContentLoaded', () => {
-      const yearEl = document.getElementById('footer-year');
-      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-      setActiveMode('aspiring');
-      updateAggregateCalculator();
-      renderChecklist();
-      renderCampusSection();
-      renderCourseResources();
-      renderStudyGroups();
-      renderCommunityBoard();
+      currentTopic = 'all';
+      const visibleModules = entryPrepModules;
+      document.getElementById('prep-modules-grid').innerHTML = visibleModules.map((mod) => `
+        <button
+          type="button"
+          onclick="showModuleDetail('${mod.id}')"
+          class="text-left rounded-xl bg-white border border-slate-200 hover:border-indigo-300 p-4 transition-all space-y-1.5"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-indigo-600">Module ${mod.code}</span>
+            <span class="text-xs text-slate-400">View in-page →</span>
+          </div>
+          <h5 class="text-base font-semibold text-slate-900">${mod.title}</h5>
+          <p class="text-sm text-slate-600 leading-relaxed">${mod.summary}</p>
+        </button>
+      `).join('');
     });
   </script>
 </body>
